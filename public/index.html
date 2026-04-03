@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zorvyn Finance Control Center</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Zorvyn Finance OS</p>
+          <h1>Premium finance operations dashboard with role-aware control.</h1>
+          <p class="hero-text">
+            Review health, switch personas, inspect records, manage users, and
+            watch permissions change in real time on top of the backend APIs.
+          </p>
+        </div>
+
+        <div class="identity-card glass">
+          <div class="identity-header">
+            <div>
+              <p class="mini-label">Session Persona</p>
+              <h2 id="active-user-name">Ava Admin</h2>
+            </div>
+            <span id="active-role-badge" class="role-badge admin">Admin</span>
+          </div>
+
+          <label class="field">
+            <span>Act as</span>
+            <select id="user-select"></select>
+          </label>
+
+          <div class="identity-grid">
+            <div>
+              <p class="mini-label">Status</p>
+              <strong id="active-user-status">Active</strong>
+            </div>
+            <div>
+              <p class="mini-label">Email</p>
+              <strong id="active-user-email">admin@example.com</strong>
+            </div>
+          </div>
+
+          <div class="identity-note" id="access-note"></div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="kpi-grid">
+          <article class="kpi-card glass warm">
+            <p>Total Income</p>
+            <h3 id="total-income">$0</h3>
+            <span>All recorded inflows</span>
+          </article>
+          <article class="kpi-card glass cool">
+            <p>Total Expenses</p>
+            <h3 id="total-expenses">$0</h3>
+            <span>All recorded outflows</span>
+          </article>
+          <article class="kpi-card glass neutral">
+            <p>Net Balance</p>
+            <h3 id="net-balance">$0</h3>
+            <span>Income minus expense</span>
+          </article>
+          <article class="kpi-card glass highlight">
+            <p>Record Count</p>
+            <h3 id="record-count">0</h3>
+            <span>Tracked financial entries</span>
+          </article>
+        </section>
+
+        <section class="grid-two">
+          <article class="panel glass">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow small">Trend Lens</p>
+                <h2>Monthly performance</h2>
+              </div>
+              <span class="panel-hint">Summary access required</span>
+            </div>
+            <div id="trend-chart" class="trend-chart"></div>
+          </article>
+
+          <article class="panel glass">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow small">Category Split</p>
+                <h2>Expense and income mix</h2>
+              </div>
+              <span class="panel-hint">Top categories</span>
+            </div>
+            <div id="category-list" class="category-list"></div>
+          </article>
+        </section>
+
+        <section class="grid-two lower-grid">
+          <article class="panel glass records-panel">
+            <div class="panel-head records-head">
+              <div>
+                <p class="eyebrow small">Finance Records</p>
+                <h2>Transactions and filters</h2>
+              </div>
+              <button id="refresh-records" class="ghost-button">Refresh</button>
+            </div>
+
+            <form id="filter-form" class="toolbar">
+              <label class="field compact">
+                <span>Type</span>
+                <select name="type">
+                  <option value="">All</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </label>
+              <label class="field compact">
+                <span>Category</span>
+                <input name="category" type="text" placeholder="Rent, Salary..." />
+              </label>
+              <label class="field compact">
+                <span>From</span>
+                <input name="from" type="date" />
+              </label>
+              <label class="field compact">
+                <span>To</span>
+                <input name="to" type="date" />
+              </label>
+              <button type="submit" class="primary-button">Apply Filters</button>
+              <button type="button" id="clear-filters" class="ghost-button">Clear</button>
+            </form>
+
+            <div id="records-table-wrap" class="table-wrap"></div>
+          </article>
+
+          <div class="stacked-panels">
+            <article class="panel glass">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow small">Quick Add</p>
+                  <h2>Create record</h2>
+                </div>
+                <span id="record-form-access" class="panel-hint"></span>
+              </div>
+
+              <form id="record-form" class="form-grid">
+                <label class="field">
+                  <span>Amount</span>
+                  <input name="amount" type="number" min="0" step="0.01" required />
+                </label>
+                <label class="field">
+                  <span>Type</span>
+                  <select name="type" required>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Category</span>
+                  <input name="category" type="text" required />
+                </label>
+                <label class="field">
+                  <span>Date</span>
+                  <input name="date" type="date" required />
+                </label>
+                <label class="field field-wide">
+                  <span>Notes</span>
+                  <textarea name="notes" rows="3" placeholder="Describe the entry"></textarea>
+                </label>
+                <button type="submit" class="primary-button">Create Record</button>
+              </form>
+            </article>
+
+            <article class="panel glass">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow small">Team Access</p>
+                  <h2>User management</h2>
+                </div>
+                <span id="user-form-access" class="panel-hint"></span>
+              </div>
+
+              <form id="user-form" class="form-grid">
+                <label class="field">
+                  <span>Name</span>
+                  <input name="name" type="text" required />
+                </label>
+                <label class="field">
+                  <span>Email</span>
+                  <input name="email" type="email" required />
+                </label>
+                <label class="field">
+                  <span>Role</span>
+                  <select name="role" required>
+                    <option value="viewer">Viewer</option>
+                    <option value="analyst">Analyst</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Status</span>
+                  <select name="status" required>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                  </select>
+                </label>
+                <button type="submit" class="primary-button">Add User</button>
+              </form>
+
+              <div id="users-list" class="users-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

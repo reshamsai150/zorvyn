@@ -1,0 +1,20 @@
+{
+  "name": "finance-data-processing-backend",
+  "version": "1.0.0",
+  "description": "Finance dashboard backend with role-based access control and summary APIs.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "reset": "node src/seed.js --reset"
+  },
+  "keywords": [
+    "backend",
+    "finance",
+    "rbac",
+    "assignment"
+  ],
+  "author": "",
+  "license": "ISC"
+}

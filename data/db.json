@@ -1,0 +1,130 @@
+{
+  "users": [
+    {
+      "id": "usr_admin_demo",
+      "name": "Ava Admin",
+      "email": "admin@example.com",
+      "role": "admin",
+      "status": "active",
+      "createdAt": "2026-04-02T17:55:20.601Z",
+      "updatedAt": "2026-04-02T17:55:20.602Z"
+    },
+    {
+      "id": "usr_analyst_demo",
+      "name": "Noah Analyst",
+      "email": "analyst@example.com",
+      "role": "analyst",
+      "status": "active",
+      "createdAt": "2026-04-02T17:55:20.602Z",
+      "updatedAt": "2026-04-02T17:55:20.602Z"
+    },
+    {
+      "id": "usr_viewer_demo",
+      "name": "Vera Viewer",
+      "email": "viewer@example.com",
+      "role": "viewer",
+      "status": "active",
+      "createdAt": "2026-04-02T17:55:20.602Z",
+      "updatedAt": "2026-04-02T17:55:20.602Z"
+    },
+    {
+      "id": "usr_inactive_demo",
+      "name": "Ian Inactive",
+      "email": "inactive@example.com",
+      "role": "viewer",
+      "status": "inactive",
+      "createdAt": "2026-04-02T17:55:20.602Z",
+      "updatedAt": "2026-04-02T17:55:20.602Z"
+    }
+  ],
+  "records": [
+    {
+      "id": "rec_001",
+      "amount": 5600,
+      "type": "income",
+      "category": "Salary",
+      "date": "2026-01-03T00:00:00.000Z",
+      "notes": "Monthly salary credit",
+      "createdBy": "usr_admin_demo",
+      "createdAt": "2026-04-02T17:55:20.603Z",
+      "updatedAt": "2026-04-02T17:55:20.603Z"
+    },
+    {
+      "id": "rec_002",
+      "amount": 1200,
+      "type": "expense",
+      "category": "Rent",
+      "date": "2026-01-05T00:00:00.000Z",
+      "notes": "Apartment rent",
+      "createdBy": "usr_admin_demo",
+      "createdAt": "2026-04-02T17:55:20.603Z",
+      "updatedAt": "2026-04-02T17:55:20.603Z"
+    },
+    {
+      "id": "rec_003",
+      "amount": 320,
+      "type": "expense",
+      "category": "Groceries",
+      "date": "2026-01-08T00:00:00.000Z",
+      "notes": "Weekly grocery purchase",
+      "createdBy": "usr_admin_demo",
+      "createdAt": "2026-04-02T17:55:20.603Z",
+      "updatedAt": "2026-04-02T17:55:20.603Z"
+    },
+    {
+      "id": "rec_004",
+      "amount": 720,
+      "type": "income",
+      "category": "Freelance",
+      "date": "2026-02-10T00:00:00.000Z",
+      "notes": "Consulting invoice",
+      "createdBy": "usr_admin_demo",
+      "createdAt": "2026-04-02T17:55:20.603Z",
+      "updatedAt": "2026-04-02T17:55:20.603Z"
+    },
+    {
+      "id": "rec_005",
+      "amount": 260,
+      "type": "expense",
+      "category": "Utilities",
+      "date": "2026-02-11T00:00:00.000Z",
+      "notes": "Electricity and internet",
+      "createdBy": "usr_admin_demo",
+      "createdAt": "2026-04-02T17:55:20.603Z",
+      "updatedAt": "2026-04-02T17:55:20.603Z"
+    },
+    {
+      "id": "rec_006",
+      "amount": 6100,
+      "type": "income",
+      "category": "Salary",
+      "date": "2026-03-03T00:00:00.000Z",
+      "notes": "Monthly salary credit",
+      "createdBy": "usr_admin_demo",
+      "createdAt": "2026-04-02T17:55:20.603Z",
+      "updatedAt": "2026-04-02T17:55:20.603Z"
+    },
+    {
+      "id": "rec_007",
+      "amount": 870,
+      "type": "expense",
+      "category": "Travel",
+      "date": "2026-03-07T00:00:00.000Z",
+      "notes": "Client meeting trip",
+      "createdBy": "usr_admin_demo",
+      "createdAt": "2026-04-02T17:55:20.603Z",
+      "updatedAt": "2026-04-02T17:55:20.603Z"
+    },
+    {
+      "id": "rec_008",
+      "amount": 430,
+      "type": "expense",
+      "category": "Groceries",
+      "date": "2026-03-09T00:00:00.000Z",
+      "notes": "Supermarket run",
+      "createdBy": "usr_admin_demo",
+      "createdAt": "2026-04-02T17:55:20.603Z",
+      "updatedAt": "2026-04-02T17:55:20.603Z"
+    }
+  ]
+}
